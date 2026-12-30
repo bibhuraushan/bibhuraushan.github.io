@@ -1,29 +1,7 @@
-<<<<<<< Updated upstream
-# Claude Code
-.claude/
-
-# macOS
-.DS_Store
-
-# Editor directories
-.vscode/
-.idea/
-
-# Node (if ever used for tooling)
-node_modules/
-
-# Build output
-dist/
-_site/
-
-# Environment files
-.env
-.env.local
-=======
 tools/.venv/
 tools/.claude/
 .claude/
 __pycache__/
 *.tmp
 .DS_Store
->>>>>>> Stashed changes
+.ruff_cache/

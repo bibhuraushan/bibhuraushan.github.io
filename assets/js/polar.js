@@ -1,7 +1,10 @@
-/* Cycle 25 polar fields from the AFT baseline (data/aft-polar.json, written by
-   tools/update_aft_polar.py). North and south on one axis, with the reversal dates marked. */
+/* Cycle 25 polar fields from the AFT baseline, read live from SwRI's aft_index.json
+   (SwRI allows suryascience.org via CORS). data/aft-polar.json, written by
+   tools/update_aft_polar.py, is the fallback. North and south on one axis, with the reversal dates marked. */
 (function () {
   "use strict";
+  const SOURCE = "https://data.boulder.swri.edu/lisa/AFT_Baseline/aft_parameters/aft_index.json";
+  const START = "2019-12-01"; // Cycle 25 minimum
   const NS = "http://www.w3.org/2000/svg";
   const el = (name, attrs = {}, parent) => {
     const n = document.createElementNS(NS, name);
@@ -72,11 +75,30 @@
     hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); tip.classList.remove("show"); });
   }
 
+  // Daily means of SwRI's 6-hourly records from the Cycle 25 minimum on.
+  async function loadLive() {
+    const { records } = await Site.json(SOURCE);
+    const days = new Map();
+    for (const r of records) {
+      const d = r.time.slice(0, 10);
+      if (d < START) continue;
+      const v = days.get(d) || { n: 0, s: 0, k: 0 };
+      v.n += r.PolarN; v.s += r.PolarS; v.k += 1;
+      days.set(d, v);
+    }
+    return [...days].sort(([a], [b]) => (a < b ? -1 : 1)).map(([d, v]) => [d, v.n / v.k, v.s / v.k]);
+  }
+
+  // Read SwRI's index live; fall back to the site's copy (local preview, or SwRI down).
+  async function load() {
+    try { return await loadLive(); } catch { return (await Site.json("data/aft-polar.json")).items; }
+  }
+
   async function mount(box) {
     try {
-      const data = await Site.json("data/aft-polar.json");
-      const pts = data.items.map(([d, n, s]) => ({ d, n, s, t: toT(d) }));
-      const render = () => draw(box, pts, data.units || "G");
+      const items = await load();
+      const pts = items.map(([d, n, s]) => ({ d, n, s, t: toT(d) }));
+      const render = () => draw(box, pts, "G");
       render();
       let w = box.clientWidth;
       new ResizeObserver(() => { if (Math.abs(box.clientWidth - w) > 20) { w = box.clientWidth; render(); } }).observe(box);
