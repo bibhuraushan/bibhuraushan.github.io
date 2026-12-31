@@ -6,7 +6,8 @@ Usage (from the site root):
     uv run --project tools tools/update_publications.py --dry-run   # print, don't write
 
 The token (https://ui.adsabs.harvard.edu/user/settings/token) is read from the system keyring.
-The keyring entry, ADS library ID, record types, extra/excluded bibcodes and name variants live in tools/config.toml.
+The keyring entry, ADS library ID, record types, extra/excluded bibcodes, name variants
+and date corrections live in tools/config.toml.
 Plain-language summaries are kept separately in data/summaries.json (edit by hand);
 this script lists papers that still need one.
 """
@@ -148,6 +149,8 @@ def main() -> None:
     extra = [b for b in cfg.get("extra_bibcodes", []) if b not in {d["bibcode"] for d in docs}]
     if extra:
         docs += search("bibcode:(" + " OR ".join(f'"{b}"' for b in extra) + ")", tok)
+    for d in docs:
+        d["pubdate"] = cfg["pubdates"].get(d["bibcode"], d.get("pubdate", ""))
     skip = set(cfg.get("exclude_bibcodes", []))
     items = [to_item(d, cfg["my_names"]) for d in docs if d["bibcode"] not in skip]
     items.sort(key=lambda x: (x["pubdate"], x["bibcode"]), reverse=True)

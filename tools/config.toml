@@ -1,6 +1,6 @@
 # Settings for the scripts in this folder. Paths are relative to the site root.
 
-# update_publications.py: papers from an ADS library, filtered by ADS record type
+# update_publications.py: papers from an ADS library, filtered by ADS record type; pubdates override ADS issue dates
 [publications]
 output = "data/publications.json"
 library = "-bZv8AQqQX6ouXAbQHIDtA"
@@ -9,6 +9,9 @@ doctypes = ["article", "eprint"]
 extra_bibcodes = []
 exclude_bibcodes = ["2022yCatp066000901J"]
 my_names = ["Jha, Bibhuti Kumar", "Jha, Bibhuti K.", "Jha, B. K.", "Jha, B."]
+
+[publications.pubdates]
+"2026RAA....26l5006G" = "2026-06"
 
 # update_gallery.py: web copies (widths in pixels) and albums (folder = title)
 [gallery]

@@ -9,32 +9,6 @@
   },
   "items": [
     {
-      "bibcode": "2026RAA....26l5006G",
-      "year": 2026,
-      "month": "Dec",
-      "pubdate": "2026-12",
-      "category": "refereed",
-      "title": "Large Ephemeral Regions and Their Tilt Angles",
-      "authors": [
-        "Rambahadur Gupta",
-        "Anu Sreedevi",
-        "Bibhuti Kumar Jha",
-        "Bidya Binay Karak"
-      ],
-      "first_author": false,
-      "venue": "Research in Astronomy and Astrophysics",
-      "venue_short": "RAA",
-      "volume": "26",
-      "issue": "12",
-      "pages": "125006",
-      "doi": "10.1088/1674-4527/ae7404",
-      "arxiv": "2606.01709",
-      "citations": 1,
-      "ads": "https://ui.adsabs.harvard.edu/abs/2026RAA....26l5006G/abstract",
-      "bibtex": "https://ui.adsabs.harvard.edu/abs/2026RAA....26l5006G/exportcitation",
-      "pdf": "https://arxiv.org/pdf/2606.01709"
-    },
-    {
       "bibcode": "2026SoPh..301..177S",
       "year": 2026,
       "month": "Nov",
@@ -146,6 +120,32 @@
       "ads": "https://ui.adsabs.harvard.edu/abs/2026IAUTA..32..377R/abstract",
       "bibtex": "https://ui.adsabs.harvard.edu/abs/2026IAUTA..32..377R/exportcitation",
       "pdf": "https://arxiv.org/pdf/2501.05026"
+    },
+    {
+      "bibcode": "2026RAA....26l5006G",
+      "year": 2026,
+      "month": "Jun",
+      "pubdate": "2026-06",
+      "category": "refereed",
+      "title": "Large Ephemeral Regions and Their Tilt Angles",
+      "authors": [
+        "Rambahadur Gupta",
+        "Anu Sreedevi",
+        "Bibhuti Kumar Jha",
+        "Bidya Binay Karak"
+      ],
+      "first_author": false,
+      "venue": "Research in Astronomy and Astrophysics",
+      "venue_short": "RAA",
+      "volume": "26",
+      "issue": "12",
+      "pages": "125006",
+      "doi": "10.1088/1674-4527/ae7404",
+      "arxiv": "2606.01709",
+      "citations": 1,
+      "ads": "https://ui.adsabs.harvard.edu/abs/2026RAA....26l5006G/abstract",
+      "bibtex": "https://ui.adsabs.harvard.edu/abs/2026RAA....26l5006G/exportcitation",
+      "pdf": "https://arxiv.org/pdf/2606.01709"
     },
     {
       "bibcode": "2026ApJS..283...19M",
