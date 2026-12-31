@@ -1,11 +1,12 @@
 """Refresh data/publications.json from NASA ADS.
 
 Usage (from the site root):
-    export ADS_API_TOKEN=...        # https://ui.adsabs.harvard.edu/user/settings/token
+    uv run --project tools keyring set ADS_TOKEN $USER     # once; paste your ADS API token
     uv run --project tools tools/update_publications.py
     uv run --project tools tools/update_publications.py --dry-run   # print, don't write
 
-The search, extra/excluded bibcodes and name variants live in tools/config.toml.
+The token (https://ui.adsabs.harvard.edu/user/settings/token) is read from the system keyring.
+The keyring entry, ADS library ID, record types, extra/excluded bibcodes and name variants live in tools/config.toml.
 Plain-language summaries are kept separately in data/summaries.json (edit by hand);
 this script lists papers that still need one.
 """
@@ -13,19 +14,18 @@ this script lists papers that still need one.
 from __future__ import annotations
 
 import argparse
-import os
+import getpass
 import sys
-from pathlib import Path
 
+import keyring
 import requests
 
 from common import load_config, now_iso, read_json, write_json
 
 API = "https://api.adsabs.harvard.edu/v1/search/query"
-FIELDS = ",".join([
-    "bibcode", "title", "author", "year", "pubdate", "pub", "bibstem", "volume", "issue",
-    "page", "doi", "identifier", "doctype", "property", "citation_count",
-])
+FIELDS = (
+    "bibcode,title,author,year,pubdate,pub,bibstem,volume,issue,page,doi,identifier,doctype,property,citation_count"
+)
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 # Short venue names for the journals that show up most; anything else uses ADS's bibstem.
@@ -45,14 +45,11 @@ SHORT = {
 }
 
 
-def token() -> str:
-    tok = os.environ.get("ADS_API_TOKEN") or os.environ.get("ADS_DEV_KEY")
+def token(service: str) -> str:
+    user = getpass.getuser()
+    tok = keyring.get_password(service, user)
     if not tok:
-        key = Path.home() / ".ads" / "dev_key"
-        if key.exists():
-            tok = key.read_text().strip()
-    if not tok:
-        sys.exit("Set ADS_API_TOKEN (get one at https://ui.adsabs.harvard.edu/user/settings/token).")
+        sys.exit(f"No ADS token in the keyring. Run: uv run --project tools keyring set {service} {user}")
     return tok
 
 
@@ -145,8 +142,9 @@ def main() -> None:
     args = ap.parse_args()
 
     cfg = load_config()["publications"]
-    tok = token()
-    docs = search(cfg["query"], tok)
+    tok = token(cfg["keyring_service"])
+    query = f"docs(library/{cfg['library']}) doctype:({' OR '.join(cfg['doctypes'])})"
+    docs = search(query, tok)
     extra = [b for b in cfg.get("extra_bibcodes", []) if b not in {d["bibcode"] for d in docs}]
     if extra:
         docs += search("bibcode:(" + " OR ".join(f'"{b}"' for b in extra) + ")", tok)
@@ -158,10 +156,10 @@ def main() -> None:
     for it in items:
         counts[it["category"]] = counts.get(it["category"], 0) + 1
 
-    out = {"updated": now_iso(), "source": "NASA ADS", "query": cfg["query"], "counts": counts, "items": items}
+    out = {"updated": now_iso(), "source": "NASA ADS", "query": query, "counts": counts, "items": items}
     if args.dry_run:
         for it in items:
-            print(f'{it["pubdate"]:8} {it["category"]:11} {it["venue_short"]:8} {it["title"][:80]}')
+            print(f"{it['pubdate']:8} {it['category']:11} {it['venue_short']:8} {it['title'][:80]}")
         print(counts)
         return
 

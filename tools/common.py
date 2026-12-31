@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import tomllib
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 SITE_ROOT = Path(__file__).resolve().parent.parent
@@ -21,14 +21,18 @@ def site_path(rel: str) -> Path:
 
 
 def now_iso() -> str:
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    return datetime.now(UTC).replace(microsecond=0).isoformat()
 
 
 def write_json(rel: str, data, compact: bool = False) -> Path:
     path = site_path(rel)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
-    text = json.dumps(data, separators=(",", ":"), ensure_ascii=False) if compact else json.dumps(data, indent=2, ensure_ascii=False)
+    text = (
+        json.dumps(data, separators=(",", ":"), ensure_ascii=False)
+        if compact
+        else json.dumps(data, indent=2, ensure_ascii=False)
+    )
     tmp.write_text(text + "\n", encoding="utf-8")
     tmp.replace(path)
     return path

@@ -1,19 +1,15 @@
-/* Publications: reads data/publications.json (written by tools/update_publications.py)
-   and data/summaries.json (hand-written plain-language summaries). */
+/* Publications: reads data/publications.json (written by tools/update_publications.py). */
 (function () {
   "use strict";
   const esc = (s) => Site.esc(s);
   const ME = /^(Bibhuti( Kumar| K\.)? Jha|B\. ?K\. Jha|Jha, B)/;
   const CATS = {
-    refereed: "Refereed", preprint: "Preprint", proceedings: "Proceedings and abstracts",
+    refereed: "Refereed", preprint: "Preprint", proceedings: "Proceedings",
     software: "Software", thesis: "Thesis", data: "Data", other: "Other",
   };
 
   let loaded = null;
-  Site.pubs = () => (loaded ||= Promise.all([
-    Site.json("data/publications.json"),
-    Site.json("data/summaries.json").catch(() => ({})),
-  ]).then(([p, s]) => ({ ...p, items: p.items.map((it) => ({ ...it, summary: s[it.bibcode] || "" })) })));
+  Site.pubs = () => (loaded ||= Site.json("data/publications.json"));
 
   function authors(list, max = 6) {
     const mark = (a) => (ME.test(a) ? `<span class="me">${esc(a)}</span>` : esc(a));
@@ -45,7 +41,6 @@
       <h${headingLevel}><a href="${esc(it.ads)}" target="_blank" rel="noopener">${esc(it.title)}</a></h${headingLevel}>
       <p class="authors">${authors(it.authors)}</p>
       <p class="venue">${venue(it)}${it.category !== "refereed" ? ` · <span class="chip">${CATS[it.category] || it.category}</span>` : ""}${it.first_author ? ` · <span class="chip chip-accent">First author</span>` : ""}</p>
-      ${it.summary ? `<p class="summary"><b>In short:</b> ${esc(it.summary)}</p>` : ""}
       ${links(it)}
     </article>`;
 
@@ -59,7 +54,7 @@
     yearSel.innerHTML = `<option value="">All years</option>` + years.map((y) => `<option>${y}</option>`).join("");
     const counts = (k) => items.filter((i) => k === "all" || i.category === k || (k === "other" && !["refereed", "preprint", "proceedings"].includes(i.category))).length;
     const pills = root.querySelector("[data-cats]");
-    const catList = [["refereed", "Refereed"], ["preprint", "Preprints"], ["proceedings", "Proceedings"], ["other", "Software and thesis"], ["all", "All"]];
+    const catList = [["refereed", "Refereed"], ["preprint", "Preprints"], ["proceedings", "Proceedings"], ["other", "Other"], ["all", "All"]];
     pills.innerHTML = catList.filter(([k]) => counts(k)).map(([k, l]) => `<button type="button" data-cat="${k}" aria-pressed="${k === state.cat}">${l} <span class="muted">${counts(k)}</span></button>`).join("");
     const list = root.querySelector("[data-list]");
     const count = root.querySelector("[data-count]");
@@ -70,7 +65,7 @@
         (state.cat === "all" || i.category === state.cat || (state.cat === "other" && !["refereed", "preprint", "proceedings"].includes(i.category))) &&
         (!state.year || String(i.year) === state.year) &&
         (!state.first || i.first_author) &&
-        (!q || (i.title + " " + i.authors.join(" ") + " " + i.venue + " " + i.summary).toLowerCase().includes(q)));
+        (!q || (i.title + " " + i.authors.join(" ") + " " + i.venue).toLowerCase().includes(q)));
       count.textContent = `${shown.length} ${shown.length === 1 ? "paper" : "papers"}`;
       if (!shown.length) { list.innerHTML = `<div class="empty">No papers match these filters.</div>`; return; }
       let html = "", yr = null;

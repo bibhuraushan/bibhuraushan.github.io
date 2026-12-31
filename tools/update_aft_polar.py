@@ -5,8 +5,8 @@ Usage (from the site root):
 
 Reads the AFT baseline index published by SwRI (aft_index.json, one 6-hourly record per map
 with PolarN and PolarS) and keeps one daily mean per hemisphere from the start of the cycle.
-The browser cannot read the SwRI file directly (it sends no CORS header, and it is ~5 MB),
-so the site uses this local copy.
+The live site reads the SwRI file directly. This local copy is the fallback, used when that
+read fails, e.g. in local previews (SwRI's CORS header allows only https://suryascience.org).
 """
 
 from __future__ import annotations

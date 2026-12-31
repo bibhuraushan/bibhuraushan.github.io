@@ -31,7 +31,7 @@ Run from the site root. The first run creates `tools/.venv` automatically.
 
 ```sh
 # Publications from NASA ADS (token: https://ui.adsabs.harvard.edu/user/settings/token)
-export ADS_API_TOKEN=...
+uv run --project tools keyring set ADS_TOKEN $USER     # once; paste the token
 uv run --project tools tools/update_publications.py
 
 # AFT polar fields: Home reads SwRI's aft_index.json live; this refreshes the fallback copy
@@ -41,7 +41,7 @@ uv run --project tools tools/update_aft_polar.py
 uv run --project tools tools/update_gallery.py
 ```
 
-Settings for all three (ADS query, AFT source, albums) are in `tools/config.toml`.
+Settings for all three (ADS library, AFT source, albums) are in `tools/config.toml`.
 
 ## Files you edit by hand
 

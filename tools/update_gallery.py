@@ -80,17 +80,19 @@ def main() -> None:
                 w, h = im.size
                 thumb = web_copy(src, im, cfg["thumb_width"])
                 large = web_copy(src, im, cfg["large_width"])
-            photos.append({
-                "id": key,
-                "title": meta.get("title", src.stem.replace("-", " ").replace("_", " ").capitalize()),
-                "caption": meta.get("caption", ""),
-                "place": meta.get("place", ""),
-                "date": str(meta.get("date", date)),
-                "width": w,
-                "height": h,
-                "thumb": rel(thumb),
-                "src": rel(large),
-            })
+            photos.append(
+                {
+                    "id": key,
+                    "title": meta.get("title", src.stem.replace("-", " ").replace("_", " ").capitalize()),
+                    "caption": meta.get("caption", ""),
+                    "place": meta.get("place", ""),
+                    "date": str(meta.get("date", date)),
+                    "width": w,
+                    "height": h,
+                    "thumb": rel(thumb),
+                    "src": rel(large),
+                }
+            )
         photos.sort(key=lambda p: p["date"], reverse=True)
         albums.append({"id": folder, "title": label, "photos": photos})
         print(f"  {label}: {len(photos)} photos")
