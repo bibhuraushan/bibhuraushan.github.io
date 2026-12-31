@@ -20,6 +20,7 @@
   <script src="assets/js/site.js" defer></script>
   <script src="assets/js/sunspots.js" defer></script>
   <script src="assets/js/publications.js" defer></script>
+  <script src="assets/js/metrics.js" defer></script>
   <script src="assets/js/research.js" defer></script>
 </head>
 <body>
@@ -178,19 +179,21 @@
 
           <!-- Publications -->
           <section class="tabpanel" id="panel-publications" hidden data-publications>
-            <div class="section-head">
-              <div>
-                <h2>Publications</h2>
-                <p class="muted" style="margin:.35rem 0 0">BibTeX opens the entry on NASA ADS.</p>
+            <div class="section-head"><h2>Publications</h2></div>
+            <div class="card metrics" data-metrics>
+              <div class="metrics-head">
+                <h3>Total citations: <span data-total-citations>…</span></h3>
+                <p>h-index <b data-h-index>…</b> · i10-index <b data-i10-index>…</b></p>
               </div>
-              <span class="pub-count" data-count></span>
+              <div class="chart" data-citation-chart><div class="skeleton" style="height:200px"></div></div>
+              <p class="small muted" style="margin-top:.75rem">Source: NASA ADS/SciX</p>
             </div>
             <div class="filters">
               <input type="search" data-q placeholder="Search titles, authors, topics" aria-label="Search publications">
               <select data-year aria-label="Filter by year"></select>
               <label class="toggle"><input type="checkbox" data-first> First author only</label>
             </div>
-            <div class="filters"><div class="pill-group" data-cats role="group" aria-label="Type"></div></div>
+            <div class="filters"><div class="pill-group" data-cats role="group" aria-label="Type"></div><span class="pub-count" data-count></span></div>
             <div data-list><div class="skeleton" style="height:120px;margin-bottom:1rem"></div><div class="skeleton" style="height:120px"></div></div>
             <p class="small muted" style="margin-top:1.5rem">List built from NASA ADS, last refreshed <span data-pubs-updated>recently</span>. Full record on <a href="https://ui.adsabs.harvard.edu/search/q=author%3A%22Jha%2C%20Bibhuti%20Kumar%22&sort=date%20desc%2C%20bibcode%20desc" target="_blank" rel="noopener">NASA ADS</a>.</p>
           </section>

@@ -300,7 +300,18 @@ main { display: block; }
 .pub .venue { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.55rem; }
 .pub .summary { font-size: 0.94rem; color: var(--text-2); border-left: 2px solid var(--sun-1); padding-left: 0.85rem; margin: 0.5rem 0 0.75rem; max-width: 75ch; }
 .pub .summary b { color: var(--text); font-weight: 600; }
-.pub-count { font-size: 0.9rem; color: var(--muted); }
+.pub-count { margin-left: auto; font-size: 0.9rem; color: var(--muted); }
+
+/* ---------- citation metrics ---------- */
+.metrics { max-width: 540px; margin-bottom: 1.5rem; }
+.metrics-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1rem; margin-bottom: 0.5rem; }
+.metrics-head :is(h3, p) { margin: 0; }
+.metrics-head p { color: var(--text-2); }
+.metrics-head b { color: var(--text); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.metrics .cite-bar { fill: var(--sun-2); }
+.metrics .cite-year { transition: opacity .15s; }
+.metrics .zero-line { pointer-events: none; }
+@media (hover: hover) { .metrics svg:hover .cite-year:not(:hover) { opacity: 0.35; } }
 
 /* ---------- primer (Solar cycle 101) ---------- */
 .primer { counter-reset: step; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }

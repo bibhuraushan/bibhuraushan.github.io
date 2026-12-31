@@ -34,6 +34,9 @@ Run from the site root. The first run creates `tools/.venv` automatically.
 uv run --project tools keyring set ADS_TOKEN $USER     # once; paste the token
 uv run --project tools tools/update_publications.py
 
+# ADS metrics for the whole library, for the citation chart, h-index and i10-index
+uv run --project tools tools/update_metrics.py
+
 # AFT polar fields: Home reads SwRI's aft_index.json live; this refreshes the fallback copy
 uv run --project tools tools/update_aft_polar.py
 
@@ -41,7 +44,7 @@ uv run --project tools tools/update_aft_polar.py
 uv run --project tools tools/update_gallery.py
 ```
 
-Settings for all three (ADS library, AFT source, albums) are in `tools/config.toml`.
+Settings for all of them (ADS library, AFT source, albums) are in `tools/config.toml`.
 
 ## Files you edit by hand
 

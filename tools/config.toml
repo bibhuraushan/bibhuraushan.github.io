@@ -13,6 +13,10 @@ my_names = ["Jha, Bibhuti Kumar", "Jha, Bibhuti K.", "Jha, B. K.", "Jha, B."]
 [publications.pubdates]
 "2026RAA....26l5006G" = "2026-06"
 
+# update_metrics.py: ADS metrics for the whole library above
+[metrics]
+output = "data/metrics.json"
+
 # update_gallery.py: web copies (widths in pixels) and albums (folder = title)
 [gallery]
 output = "data/gallery.json"
