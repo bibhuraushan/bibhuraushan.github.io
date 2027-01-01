@@ -180,13 +180,22 @@
           <!-- Publications -->
           <section class="tabpanel" id="panel-publications" hidden data-publications>
             <div class="section-head"><h2>Publications</h2></div>
-            <div class="card metrics" data-metrics>
-              <div class="metrics-head">
-                <h3>Total citations: <span data-total-citations>…</span></h3>
-                <p>h-index <b data-h-index>…</b> · i10-index <b data-i10-index>…</b></p>
+            <div class="grid grid-2 metrics" data-metrics>
+              <div class="card">
+                <div class="metrics-head">
+                  <h3>Refereed papers: <span data-total-papers>…</span></h3>
+                </div>
+                <div class="chart" data-paper-chart><div class="skeleton" style="height:200px"></div></div>
+                <p class="small muted">Source: NASA ADS/SciX</p>
               </div>
-              <div class="chart" data-citation-chart><div class="skeleton" style="height:200px"></div></div>
-              <p class="small muted" style="margin-top:.75rem">Source: NASA ADS/SciX</p>
+              <div class="card">
+                <div class="metrics-head">
+                  <h3>Total citations: <span data-total-citations>…</span></h3>
+                  <p>h-index <b data-h-index>…</b> · i10-index <b data-i10-index>…</b></p>
+                </div>
+                <div class="chart" data-citation-chart><div class="skeleton" style="height:200px"></div></div>
+                <p class="small muted">Source: NASA ADS/SciX</p>
+              </div>
             </div>
             <div class="filters">
               <input type="search" data-q placeholder="Search titles, authors, topics" aria-label="Search publications">

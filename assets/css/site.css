@@ -303,16 +303,20 @@ main { display: block; }
 .pub .summary b { color: var(--text); font-weight: 600; }
 .pub-count { margin-left: auto; font-size: 0.9rem; color: var(--muted); }
 
-/* ---------- citation metrics ---------- */
-.metrics { max-width: 540px; margin-bottom: 1.5rem; }
+/* ---------- papers and citations per year ---------- */
+.metrics { margin-bottom: 1.5rem; }
+.metrics .card { display: flex; flex-direction: column; }
+.metrics .chart { margin-top: auto; }   /* keeps both plots level if one heading wraps */
+.metrics .card > p { margin-top: 0.75rem; }
 .metrics-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1rem; margin-bottom: 0.5rem; }
 .metrics-head :is(h3, p) { margin: 0; }
 .metrics-head p { color: var(--text-2); }
 .metrics-head b { color: var(--text); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
-.metrics .cite-bar { fill: var(--sun-2); }
-.metrics .cite-year { transition: opacity .15s; }
+.metrics [data-paper-chart] .bar { fill: #4a7fb5; }
+.metrics [data-citation-chart] .bar { fill: #d97742; }
+.metrics .year { transition: opacity .15s; }
 .metrics .zero-line { pointer-events: none; }
-@media (hover: hover) { .metrics svg:hover .cite-year:not(:hover) { opacity: 0.35; } }
+@media (hover: hover) { .metrics svg:hover .year:not(:hover) { opacity: 0.35; } }
 
 /* ---------- primer (Solar cycle 101) ---------- */
 .primer { counter-reset: step; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
