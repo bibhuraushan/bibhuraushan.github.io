@@ -312,7 +312,11 @@ main { display: block; }
 .metrics-head :is(h3, p) { margin: 0; }
 .metrics-head p { color: var(--text-2); }
 .metrics-head b { color: var(--text); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
-.metrics [data-paper-chart] .bar { fill: #4a7fb5; }
+.metrics { --first: #4a7fb5; --coauthor: color-mix(in srgb, #4a7fb5 50%, var(--surface)); }
+.metrics .bar-first { fill: var(--first); }
+.metrics [data-paper-chart] .bar { fill: var(--coauthor); }
+.metrics .key { display: inline-block; width: 10px; height: 10px; margin-right: 0.35rem; border-radius: 2px; background: var(--coauthor); }
+.metrics .key-first { background: var(--first); }
 .metrics [data-citation-chart] .bar { fill: #d97742; }
 .metrics .year { transition: opacity .15s; }
 .metrics .zero-line { pointer-events: none; }
